@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cafe de un hacker - Donaciones voluntarias en BTC</title>
+<meta name="description" content="Donacion voluntaria en Bitcoin para invitar a un cafe a un hacker de software abierto. Sin recompensa prometida.">
+<style>
+  body { background:#0d1117; color:#e6edf3; font-family:ui-monospace,Menlo,Consolas,monospace; margin:0; padding:2rem 1rem; }
+  main { max-width:720px; margin:auto; }
+  h1 { font-size:1.6rem; } .sub { color:#9da7b3; }
+  .card { border:1px solid #30363d; border-radius:12px; padding:1.2rem; margin:1rem 0; background:#161b22; }
+  .addr { word-break:break-all; background:#0d1117; padding:.8rem; border-radius:8px; border:1px solid #30363d; }
+  .btn { display:inline-block; margin:.3rem .3rem .3rem 0; padding:.5rem .9rem; border:1px solid #2ea043; color:#3fb950; border-radius:8px; text-decoration:none; }
+  button { cursor:pointer; background:#238636; color:#fff; border:0; padding:.5rem 1rem; border-radius:8px; }
+  img.qr { width:220px; height:220px; background:#fff; padding:8px; border-radius:8px; }
+  .warn { border-color:#9e6a03; color:#e3b341; }
+  small { color:#9da7b3; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Cafe de un hacker</h1>
+  <p class="sub">Software y ayuda en abierto, sin paywall. Si quieres, invita a un cafe con una donacion voluntaria en BTC.</p>
+
+  <section class="card">
+    <h2>Direccion Bitcoin (BC1Q / SegWit)</h2>
+    <p class="addr" id="addr">bc1q6puc382p9lklaswr83u5phwyz9yw098kyuhhzz</p>
+    <button id="copiar" type="button">Copiar direccion</button>
+    <span id="copiado" role="status"></span>
+    <p><a class="btn" href="bitcoin:bc1q6puc382p9lklaswr83u5phwyz9yw098kyuhhzz?message=cafe-hacker&label=Cafe+de+un+hacker">Abrir en mi wallet (sin importe)</a></p>
+  </section>
+
+  <section class="card">
+    <h2>Importes sugeridos</h2>
+    <p><small>Botones de conveniencia: tu wallet muestra el equivalente y tu decides el importe final antes de enviar.</small></p>
+          <a class="btn" href="bitcoin:bc1q6puc382p9lklaswr83u5phwyz9yw098kyuhhzz?amount=0.00005000&message=cafe-hacker&label=Cafe+de+un+hacker">0.00005000 BTC</a>
+          <a class="btn" href="bitcoin:bc1q6puc382p9lklaswr83u5phwyz9yw098kyuhhzz?amount=0.00010000&message=cafe-hacker&label=Cafe+de+un+hacker">0.00010000 BTC</a>
+          <a class="btn" href="bitcoin:bc1q6puc382p9lklaswr83u5phwyz9yw098kyuhhzz?amount=0.00025000&message=cafe-hacker&label=Cafe+de+un+hacker">0.00025000 BTC</a>
+          <a class="btn" href="bitcoin:bc1q6puc382p9lklaswr83u5phwyz9yw098kyuhhzz?amount=0.00050000&message=cafe-hacker&label=Cafe+de+un+hacker">0.00050000 BTC</a>
+  </section>
+
+  <section class="card">
+    <h2>QR</h2>
+    <p><img class="qr" src="qr.png" alt="Codigo QR con la direccion de donacion"></p>
+    <p><small>Escanea con tu wallet y verifica en pantalla que la direccion coincide caracter a caracter antes de confirmar.</small></p>
+  </section>
+
+  <section class="card warn">
+    <h2>Antes de enviar (importante)</h2>
+    <ul>
+      <li>Donacion <strong>voluntaria</strong>, sin recompensa, producto ni soporte prometido a cambio.</li>
+      <li>Sin garantia: nadie puede obligar a nadie a donar, y esta pagina no promete ingresos.</li>
+      <li>Bitcoin es <strong>irreversible</strong>: confirma direccion e importe en tu wallet.</li>
+      <li>URI base usada en esta web: <span class="addr">bitcoin:bc1q6puc382p9lklaswr83u5phwyz9yw098kyuhhzz?message=cafe-hacker&label=Cafe+de+un+hacker</span></li>
+    </ul>
+  </section>
+  <p><small>Pagina estatica generada localmente por agentes de IA sin custodia: ningun agente tiene claves privadas.</small></p>
+</main>
+<script>
+  document.getElementById('copiar').addEventListener('click', async () => {
+    const t = document.getElementById('addr').textContent.trim();
+    try { await navigator.clipboard.writeText(t); }
+    catch { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    document.getElementById('copiado').textContent = 'copiada';
+  });
+</script>
+</body>
+</html>

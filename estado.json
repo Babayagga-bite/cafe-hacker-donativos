@@ -1,0 +1,15 @@
+{
+  "direccion": "bc1q6puc382p9lklaswr83u5phwyz9yw098kyuhhzz",
+  "uri_bip21": "bitcoin:bc1q6puc382p9lklaswr83u5phwyz9yw098kyuhhzz?message=cafe-hacker&label=Cafe+de+un+hacker",
+  "validado_P2WPKH": true,
+  "actualizado_utc": "2026-12-13 17:52 UTC",
+  "ledger_donativos": 0,
+  "ledger_sats": 0,
+  "ledger_btc": 0.0,
+  "en_cadena": {
+    "tx_count": 0,
+    "sats": 0,
+    "btc": 0.0
+  },
+  "garantia_ingresos": "ninguna: las donaciones son voluntarias"
+}
